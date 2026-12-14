@@ -1,10 +1,16 @@
 class Solution {
     public ListNode removeElements(ListNode head, int val) {
+        while(head != null && head.val == val) {
+    head = head.next;
+}
+        if(head==null){
+            return null;
+        }
 
-        ListNode dummy = new ListNode(0);
-        dummy.next = head;
+        // ListNode dummy = new ListNode(0);
+        // dummy.next = head;
 
-        ListNode curr = dummy;
+        ListNode curr = head;
 
         while(curr.next != null) {
 
@@ -16,6 +22,6 @@ class Solution {
             }
         }
 
-        return dummy.next;
+        return head;
     }
 }
