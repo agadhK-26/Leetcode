@@ -1,14 +1,18 @@
+import java.util.*;
+
 class Solution {
     public int[] dailyTemperatures(int[] temperatures) {
-        int result[] = new int[temperatures.length];
-        Stack<Integer> s = new Stack<>();
-        for(int i =0;i<temperatures.length;i++){
-            while(!s.isEmpty()&&temperatures[s.peek()]<temperatures[i]){
-                int idx = s.pop();
-                result[idx] = i-idx;
+        Stack<Integer> stack = new Stack<>();
+        int[] ret = new int[temperatures.length];
+
+        for(int i = 0; i < temperatures.length; i++) {
+            while(!stack.isEmpty() && temperatures[i] > temperatures[stack.peek()]) {
+                int idx = stack.pop();
+                ret[idx] = i - idx;
             }
-            s.push(i);
+            stack.push(i);
         }
-        return result;
+
+        return ret;
     }
 }
